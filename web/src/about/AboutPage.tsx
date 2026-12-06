@@ -25,6 +25,27 @@ export function AboutPage() {
       </header>
 
       <section>
+        <h2>Why I made this</h2>
+        <p>
+          I'm Dawit. I grew up around the Ethiopian Orthodox calendar and kept the fasts, but I didn't really
+          understand them. If you'd asked me why Tsome Nebiyat is 44 days, or how anyone knows when Fasika falls in a
+          given year, I couldn't have told you. I mostly went along with what the people around me were doing.
+        </p>
+        <p>
+          This site is me working it out. I'm a developer, so I started with the part I knew how to do: the date math.
+          The lessons came after, from the teaching at my parish and from reading along, and I write each one up the day
+          I learn it.
+        </p>
+        <p>
+          So treat this as notes from someone still learning, not a teacher. If I got something from a priest, a teacher
+          or a church publication, the page says so. If nobody has checked it yet, it's marked as a draft. If you see a
+          mistake, please{' '}
+          <a href="https://github.com/DawitZelleke/ethiopian-calendar/issues">tell me</a>. I'd much rather fix it than
+          leave it up.
+        </p>
+      </section>
+
+      <section>
         <h2>A different year</h2>
         <p>
           The Ethiopian year begins on Meskerem 1, in September. The Ethiopian Orthodox Church dates the years from
@@ -45,11 +66,17 @@ export function AboutPage() {
           method that follows the moon through a 19-year cycle, finds the start of the Fast of Nineveh, and counts every
           movable feast from there.
         </p>
-        <p>This site does that calculation from the rules themselves, for any year.</p>
+        <p>
+          I didn't want to copy dates out of a printed calendar, so the site does that calculation itself, from the
+          rules, for any year.
+        </p>
       </section>
 
       <section>
         <h2>How the dates are checked</h2>
+        <p>
+          People fast by these dates, so I wasn't comfortable putting them up until I'd tested them properly:
+        </p>
         <ul className="practices">
           <li>Every day from 1900 to 2100 converts to the Ethiopian calendar and back without a mistake.</li>
           <li>Easter matches an independent Easter calculation for every year from 1900 to 2099.</li>
@@ -66,16 +93,6 @@ export function AboutPage() {
         <p>
           The full details are in the{' '}
           <a href="https://github.com/DawitZelleke/ethiopian-calendar#how-i-know-its-correct">source code</a>.
-        </p>
-      </section>
-
-      <section>
-        <h2>Who's behind this</h2>
-        <p>
-          I grew up around the Ethiopian Orthodox calendar but never fully understood it, so I'm learning it one fast
-          and feast at a time and sharing what I learn. Where something comes from a priest, a teacher or the church's
-          own publications, it says so; where I'm still unsure, it's marked as not yet reviewed. If you spot a mistake,
-          I'd be grateful to hear about it.
         </p>
       </section>
 

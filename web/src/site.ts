@@ -2,7 +2,7 @@
 export const SITE_HOST = '13thmonth.ca'
 
 export const SITE_NAME = '13th Month'
-export const SITE_TAGLINE = 'The Ethiopian Orthodox calendar, one lesson at a time'
+export const SITE_TAGLINE = 'The Ethiopian Orthodox calendar, as I learn it'
 
 /** Sets the browser tab title: "Page · 13th Month". */
 export function pageTitle(title?: string): string {

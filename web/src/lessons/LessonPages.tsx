@@ -22,10 +22,11 @@ export function LessonsPage() {
     <main className="home">
       <header>
         <p className="eyebrow">Lessons</p>
-        <h1>One verse, one story</h1>
+        <h1>What I'm learning</h1>
         <p className="gregorian">
-          Short history lessons, each built around a Bible verse and the fast or feast of its day. I'm learning these
-          one by one; follow along.
+          I'm going through this fast one story at a time and writing each one up as I learn it. Every lesson starts
+          from a Bible verse and connects to the fast or feast on that day. Some haven't been checked by anyone who
+          knows more than me yet.
         </p>
       </header>
 
