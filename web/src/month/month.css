@@ -1,134 +1,117 @@
-.month-page .back {
-  display: inline-block;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-  margin-bottom: 24px;
-}
-
-.month-header {
+/* The Calendar page. The month itself is styled in index.css; here it is larger and each day can be picked. */
+.pager {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 20px;
-  text-align: center;
+  gap: var(--s4) var(--s5);
+  max-width: var(--max);
+  margin: 0 auto;
+  line-height: var(--lh-snug);
 }
 
-.month-header h1 {
-  font-size: clamp(28px, 7.5vw, 44px);
-  white-space: nowrap;
-}
-
-.month-nav {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  flex: none;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  color: var(--text);
-  text-decoration: none;
-  font-size: 26px;
-  line-height: 1;
-}
-
-.month-nav:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.month-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.weekday {
-  text-align: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--muted);
-  padding-bottom: 6px;
-}
-
-.day {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  aspect-ratio: 1;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid transparent;
-  color: var(--text);
+.pager a {
   text-decoration: none;
 }
 
-.day .eth-day {
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1;
+.pager .geez {
+  display: block;
+  font-size: var(--t-xl);
 }
 
-.day .greg-day {
-  font-size: 10px;
-  color: var(--muted);
-  white-space: nowrap;
+.pager .lat {
+  display: block;
+  font-weight: var(--medium);
+  text-decoration: underline;
+  text-decoration-thickness: var(--hair);
+  text-underline-offset: var(--offset);
 }
 
-/* Fast days: a warm tint. Feasts: a gold border. Today: a solid ring. */
-.day.fast {
-  background: rgba(242, 181, 68, 0.22);
+.pager a:hover .lat {
+  text-decoration-thickness: var(--line);
 }
 
-.day.feast {
-  border-color: var(--accent);
+.pager a:last-child {
+  text-align: right;
 }
 
-.day.today {
-  outline: 2px solid var(--text);
-  outline-offset: 1px;
+button.day {
+  font: inherit;
+  font-stretch: var(--narrow);
+  text-align: left;
+  align-items: flex-start;
+  margin: 0;
+  border-width: 0;
+  border-style: solid;
+  border-radius: 0;
+  background-color: transparent;
+  cursor: pointer;
+  --ring: var(--text);
 }
 
-a.day:hover {
-  border-color: var(--accent);
+button.day.feast {
+  background-color: var(--feast);
 }
 
-.legend {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 14px 0 0;
-  font-size: 13px;
-  color: var(--muted);
+button.day.today {
+  background-color: var(--today-bg);
 }
 
-.legend span {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  background: var(--surface);
+button.day.today,
+button.day.feast {
+  --ring: currentColor;
 }
 
-.legend .legend-fast {
-  background: rgba(242, 181, 68, 0.35);
+button.day:hover {
+  box-shadow: inset 0 0 0 var(--hair) var(--ring);
 }
 
-.legend .legend-feast {
-  border: 1px solid var(--accent);
-  margin-left: 10px;
+button.day[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 var(--line) var(--ring);
 }
 
-@media (min-width: 560px) {
-  .day .eth-day {
-    font-size: 22px;
+.big .day,
+.big .blank {
+  min-height: var(--cell-big);
+}
+
+/* The picked day: its date in both scripts, whether it is a fast, and what falls on it. */
+.status {
+  font-size: var(--t-l);
+  font-weight: var(--medium);
+  line-height: var(--lh-snug);
+  margin-top: var(--s5);
+  padding-top: var(--s5);
+  border-top: var(--hair) solid var(--rule);
+}
+
+.falls {
+  list-style: none;
+  margin: var(--s4) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s4);
+}
+
+@media (min-width: 900px) {
+  .big .day {
+    padding: var(--s3);
   }
 
-  .day .greg-day {
-    font-size: 12px;
+  .big .day.fast::after {
+    left: var(--s3);
+    bottom: var(--s3);
+  }
+
+  .big .day b {
+    font-size: var(--t-numeral-big);
+  }
+
+  .big .day small {
+    font-size: var(--t-s);
+  }
+
+  .big .dow {
+    font-size: var(--t-s);
+    padding: 0 var(--s3) var(--s2);
   }
 }

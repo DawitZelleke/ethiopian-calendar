@@ -1,5 +1,6 @@
 import { AboutPage } from './about/AboutPage'
 import { todayIso } from './api'
+import { BahireHasabPage } from './bahire/BahireHasabPage'
 import { FeastsPage } from './feasts/FeastsPage'
 import { Home } from './home/Home'
 import { Layout } from './layout/Layout'
@@ -16,6 +17,7 @@ import { matchRoute } from './routes'
  *   /feasts                            every fast and feast, with its next date
  *   /lessons, /lessons/<id>            history lessons, one per video
  *   /about                             the calendar explained, and how the dates are checked
+ *   /bahire-hasab, /bahire-hasab/2019  the working behind the movable feasts, step by step
  *   /tsome-nebiyat                     one fast or feast
  *   /record/2026-11-24?lesson=<id>     Record Mode (no site menu: it's a video canvas)
  */
@@ -48,6 +50,8 @@ function page(route: ReturnType<typeof matchRoute>) {
       return <LessonPage id={route.id} />
     case 'about':
       return <AboutPage />
+    case 'bahire-hasab':
+      return <BahireHasabPage year={route.year} />
     case 'observance':
       return <ObservancePage id={route.id} />
     default:

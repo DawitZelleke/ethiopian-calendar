@@ -35,3 +35,11 @@ const files = import.meta.glob<Entry>('./*.json', { eager: true, import: 'defaul
 export const entries: Record<string, Entry> = Object.fromEntries(
   Object.values(files).map((entry) => [entry.id, entry]),
 )
+
+/** Ge'ez names of fasts and feasts that have no written entry yet. Both are steps of Bahire Hasab. */
+const UNWRITTEN: Record<string, string> = { 'tsome-nenewe': 'ጾመ ነነዌ', fasika: 'ፋሲካ' }
+
+/** The name of a fast or feast in Ge'ez, where the site has one. */
+export function geezName(id: string): string | undefined {
+  return entries[id]?.nameGeez ?? UNWRITTEN[id]
+}

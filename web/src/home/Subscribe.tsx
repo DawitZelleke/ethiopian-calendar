@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { feedLinks } from './feedLinks'
+import './home.css'
 
 /** Lets visitors add every fast and feast to their own calendar. */
 export function Subscribe() {
@@ -17,22 +18,28 @@ export function Subscribe() {
   }
 
   return (
-    <section className="subscribe">
-      <h2>Add to your calendar</h2>
-      <p className="subscribe-note">
-        Every fast and feast for the next three years, including the Wednesday and Friday fasts. Your
-        calendar keeps it up to date.
-      </p>
-      <div className="subscribe-buttons">
-        <a className="button" href={links.google} target="_blank" rel="noreferrer">
-          Google Calendar
-        </a>
-        <a className="button" href={links.webcal}>
-          Apple / Outlook
-        </a>
-        <button className="button secondary" type="button" onClick={copy}>
-          {copied ? 'Copied' : 'Copy link'}
-        </button>
+    <section className="passage" id="subscribe" aria-labelledby="subscribe-h">
+      <div className="frame">
+        <h2 id="subscribe-h">Add to your calendar</h2>
+        <div>
+          <div className="read">
+            <p>
+              Every fast and feast for the next three years, including the Wednesday and Friday fasts. Your
+              calendar keeps it up to date.
+            </p>
+          </div>
+          <p className="actions">
+            <a className="btn" href={links.google} target="_blank" rel="noreferrer">
+              Google Calendar
+            </a>
+            <a className="btn" href={links.webcal}>
+              Apple / Outlook
+            </a>
+            <button className="copy" type="button" onClick={copy} aria-live="polite">
+              {copied ? 'Copied' : 'Copy link'}
+            </button>
+          </p>
+        </div>
       </div>
     </section>
   )

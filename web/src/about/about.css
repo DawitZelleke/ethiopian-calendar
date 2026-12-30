@@ -1,19 +1,66 @@
-.about section p + p {
-  margin-top: 14px !important;
+/* The About page. */
+/* The year on the scale that counts a fast: a tick where each month begins, each month as wide as its days, the thirteenth between two tall ticks. */
+.year {
+  display: flex;
+  align-items: flex-end;
+  height: calc(var(--tick-now) + var(--line) + var(--s2) + var(--t-s) * var(--lh-snug));
+  padding-bottom: calc(var(--line) + var(--s2) + var(--t-s) * var(--lh-snug));
+  margin-top: var(--s4);
 }
 
+.year i {
+  position: relative;
+  flex: var(--days) 1 0;
+  height: var(--tick-ten);
+  border-left: var(--hair) solid var(--text);
+  border-bottom: var(--hair) solid var(--text);
+}
+
+.year i:last-child {
+  height: var(--tick-now);
+  border-left-width: var(--line);
+  border-right: var(--line) solid var(--text);
+}
+
+.year b {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--line) + var(--s2));
+  font-style: normal;
+  font-size: var(--t-s);
+  font-weight: var(--regular);
+  font-stretch: var(--narrow);
+  line-height: var(--lh-snug);
+  color: var(--muted);
+}
+
+.year i:last-child b {
+  left: auto;
+  right: 0;
+  color: var(--text);
+  font-weight: var(--semi);
+}
+
+/* The two lines a parish pastes: picked whole with one click, wrapping on a narrow screen. */
 .snippet {
-  margin: 16px 0;
-  padding: 14px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  overflow-x: auto;
-  font-size: 13px;
-  line-height: 1.5;
+  margin: 0;
+  padding: var(--s5);
+  background: var(--deep);
+  color: var(--spray);
+  border-radius: var(--radius);
+  font-family: var(--latin);
+  font-stretch: var(--narrow);
+  font-size: var(--t-m);
+  line-height: var(--lh-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
 }
 
 .snippet code {
-  white-space: pre;
-  color: var(--text);
+  font: inherit;
+}
+
+.snippet + p {
+  margin-top: var(--s5);
 }

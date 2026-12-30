@@ -1,0 +1,28 @@
+/* Fasts and feasts: the year as an almanac, a row for each month with its name on the title axis. */
+.months {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+  max-width: var(--max);
+  margin: var(--s7) auto 0;
+}
+
+.months .frame {
+  row-gap: var(--s3);
+  width: 100%;
+}
+
+.month-name {
+  line-height: var(--lh-snug);
+}
+
+.month-name .geez {
+  display: block;
+  font-size: var(--t-2xl);
+}
+
+.month-name .lat {
+  display: block;
+  font-size: var(--t-l);
+  font-weight: var(--medium);
+}

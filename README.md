@@ -5,9 +5,9 @@
 **Live:** [13thmonth.ca](https://13thmonth.ca) · try [Tsome Nebiyat](https://13thmonth.ca/tsome-nebiyat) or [Record Mode](https://13thmonth.ca/record/2026-11-24)
 
 <p>
-  <img src="docs/screenshots/home.png" width="200" alt="Home page: today's Ethiopian date, fast status and upcoming feasts">
-  <img src="docs/screenshots/month.png" width="200" alt="Month view of Hidar 2019 with fast days and feasts marked">
-  <img src="docs/screenshots/feast-page.png" width="200" alt="Tsome Nebiyat page with its next dates and meaning">
+  <img src="docs/screenshots/home.png" width="200" alt="Today page: the date in Ge'ez and English over the Blue Nile Falls, and day 37 of 44 of the fast">
+  <img src="docs/screenshots/month.png" width="200" alt="Calendar page: Tahsas 2019 as a grid, with today, the fast days and Genna marked">
+  <img src="docs/screenshots/feast-page.png" width="200" alt="Tsome Nebiyat page: the count of the fast and what it means">
   <img src="docs/screenshots/record-mode.png" width="200" alt="Record Mode: a 9:16 frame showing Hidar 15, Tsome Nebiyat, Day 1 of 44">
 </p>
 
@@ -24,7 +24,9 @@ I built it because the fasting calendar shapes my year, and most apps either ski
 
 ## The site and Record Mode
 
-The React + TypeScript site at [13thmonth.ca](https://13thmonth.ca) (in `web/`) has five sections: Today, Calendar (the month grid), Fasts & Feasts, Lessons (short history lessons built around a Bible verse, one per video), and About. Today shows today's Ethiopian date, whether it's a fast day ("Day 1 of 44"), and what's coming up. A month view (`/month`) shows each Ethiopian month as a grid, with Gregorian dates, fast days and feasts. Each fast and feast has its own page (`/tsome-nebiyat`, `/genna`) with when it next happens and what it means. That's where the videos send viewers.
+The React + TypeScript site at [13thmonth.ca](https://13thmonth.ca) (in `web/`) has six sections: Today, Calendar, Fasts and feasts, Lessons (short history lessons built around a Bible verse, one per video), Bahire Hasab, and About. Today shows today's Ethiopian date, whether it's a fast day ("Day 37 of 44"), and what's coming up. The calendar (`/month`) shows each Ethiopian month as a grid with Gregorian dates, fast days and feasts; pick a day to see which fast it is and what falls on it. Bahire Hasab (`/bahire-hasab`) shows the working for any year, step by step, with the API's own numbers. Each fast and feast has its own page (`/tsome-nebiyat`, `/genna`) with when it next happens and what it means. That's where the videos send viewers.
+
+The photographs of the Blue Nile come from Wikimedia Commons, under free licences. Each is credited beside the picture, and the sources are in `web/src/river/photos.ts`.
 
 **Record Mode** (`/record/2026-11-24`) is a fixed 1080×1920 (9:16) canvas built for screen-recording short vertical videos about each fast and feast:
 

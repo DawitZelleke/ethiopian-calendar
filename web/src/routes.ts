@@ -1,6 +1,6 @@
 // Which page a path shows. A pure function so the order of the rules can be tested:
-// "/feasts", "/lessons", "/about", "/month" and "/record" would all also match the
-// fast-and-feast pattern ("/tsome-nebiyat"), so they must be checked first.
+// "/feasts", "/lessons", "/about", "/month", "/record" and "/bahire-hasab" would all also
+// match the fast-and-feast pattern ("/tsome-nebiyat"), so they must be checked first.
 
 export type Route =
   | { page: 'home' }
@@ -10,6 +10,7 @@ export type Route =
   | { page: 'lessons' }
   | { page: 'lesson'; id: string }
   | { page: 'about' }
+  | { page: 'bahire-hasab'; year?: number }
   | { page: 'observance'; id: string }
 
 export function matchRoute(path: string): Route {
@@ -24,6 +25,9 @@ export function matchRoute(path: string): Route {
   if (p === '/feasts') return { page: 'feasts' }
   if (p === '/lessons') return { page: 'lessons' }
   if (p === '/about') return { page: 'about' }
+
+  const bahireHasab = /^\/bahire-hasab(?:\/(\d{1,4}))?$/.exec(p)
+  if (bahireHasab) return { page: 'bahire-hasab', year: bahireHasab[1] ? Number(bahireHasab[1]) : undefined }
 
   const lesson = /^\/lessons\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(p)
   if (lesson) return { page: 'lesson', id: lesson[1] }

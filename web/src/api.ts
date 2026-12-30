@@ -70,6 +70,23 @@ export function calendarEvents(year: Year): Observance[] {
   )
 }
 
+export type Evangelist = 'Matthew' | 'Mark' | 'Luke' | 'John'
+
+/** Every value of the Bahire Hasab working for one Ethiopian year, in the order it is worked out. */
+export interface BahireHasab {
+  year: number
+  ameteAlem: number
+  wenber: number
+  abekte: number
+  metqi: number
+  bealeMetqi: EthiopianDate
+  tewsak: number
+  mebajaHamer: number
+  nineveh: EthiopianDate
+  fasika: EthiopianDate
+  evangelist: Evangelist
+}
+
 export interface Occurrence {
   id: string
   name: string
@@ -98,6 +115,7 @@ async function getJson<T>(url: string): Promise<T> {
 export const fetchDay = (isoDate: string) => getJson<Day>(`/api/days/${isoDate}`)
 export const fetchYear = (year: number) => getJson<Year>(`/api/years/${year}`)
 export const fetchMonth = (year: number, month: number) => getJson<Month>(`/api/months/${year}/${month}`)
+export const fetchBahireHasab = (year: number) => getJson<BahireHasab>(`/api/years/${year}/bahire-hasab`)
 export const fetchNextOccurrence = (id: string, fromIso: string) =>
   getJson<Occurrence>(`/api/observances/${encodeURIComponent(id)}/next?from=${fromIso}`)
 
@@ -116,4 +134,15 @@ export function formatGregorian(isoDate: string): string {
     day: 'numeric',
     year: 'numeric',
   })
+}
+
+/** A Gregorian date in short, e.g. "Dec 30", for the second line of a day box. */
+export function formatShort(isoDate: string): string {
+  const [y, m, d] = isoDate.split('-').map(Number)
+  return new Date(y, m - 1, d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+}
+
+/** A date in both calendars, e.g. "Tahsas 21, Wednesday, December 30, 2026". */
+export function formatBoth(date: EthiopianDate): string {
+  return `${date.monthName} ${date.day}, ${formatGregorian(date.gregorian)}`
 }

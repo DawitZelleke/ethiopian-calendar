@@ -30,8 +30,8 @@ export function adjacentMonth(year: number, month: number, delta: -1 | 1): { yea
   return { year: year + yearChange, month: index + 1 }
 }
 
-/** "Nov 10 – Dec 9, 2026" or "Dec 10, 2026 – Jan 8, 2027". */
-export function gregorianRange(days: Day[]): string {
+/** "Nov 10 – Dec 9, 2026" or "Dec 10, 2026 – Jan 8, 2027"; in words, "November 10 to December 9, 2026". */
+export function gregorianRange(days: Day[], style: 'short' | 'words' = 'short'): string {
   if (days.length === 0) return ''
   const parse = (iso: string) => {
     const [y, m, d] = iso.split('-').map(Number)
@@ -39,9 +39,11 @@ export function gregorianRange(days: Day[]): string {
   }
   const first = parse(days[0].date.gregorian)
   const last = parse(days[days.length - 1].date.gregorian)
-  const short = (d: Date) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  const month = style === 'short' ? 'short' : 'long'
+  const to = style === 'short' ? '–' : 'to'
+  const write = (d: Date) => d.toLocaleDateString('en-US', { month, day: 'numeric' })
 
   return first.getFullYear() === last.getFullYear()
-    ? `${short(first)} – ${short(last)}, ${last.getFullYear()}`
-    : `${short(first)}, ${first.getFullYear()} – ${short(last)}, ${last.getFullYear()}`
+    ? `${write(first)} ${to} ${write(last)}, ${last.getFullYear()}`
+    : `${write(first)}, ${first.getFullYear()} ${to} ${write(last)}, ${last.getFullYear()}`
 }

@@ -1,0 +1,161 @@
+/* The Bahire Hasab page: a worked example, then the dates that follow from it. */
+/* A numbered step to a row: its name on the title axis, the rule in words and one ruled line of arithmetic beside it. */
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s7);
+  max-width: var(--max);
+  margin: var(--s7) auto 0;
+  padding: 0;
+}
+
+.steps .frame {
+  row-gap: var(--s3);
+  width: 100%;
+}
+
+.step-name {
+  display: grid;
+  grid-template-columns: var(--s7) minmax(0, 1fr);
+  align-items: baseline;
+  line-height: var(--lh-snug);
+}
+
+.step-n {
+  font-stretch: var(--narrow);
+  font-size: var(--t-numeral-big);
+  line-height: var(--lh-tight);
+  color: var(--muted);
+}
+
+.step-name .geez {
+  display: block;
+  font-size: var(--t-2xl);
+}
+
+.step-name .lat {
+  display: block;
+  font-size: var(--t-l);
+  font-weight: var(--medium);
+}
+
+.frame > .key {
+  margin-top: var(--s2);
+}
+
+.how {
+  max-width: var(--measure);
+}
+
+.sum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s1) var(--s5);
+  margin-top: var(--s4);
+  padding-bottom: var(--s3);
+  border-bottom: var(--hair) solid var(--rule);
+}
+
+.expr {
+  font-size: var(--t-l);
+  line-height: var(--lh-snug);
+}
+
+.expr b {
+  font-stretch: var(--narrow);
+  font-weight: var(--semi);
+}
+
+.res {
+  margin-left: auto;
+  text-align: right;
+  font-stretch: var(--narrow);
+  font-size: var(--t-2xl);
+  font-weight: var(--semi);
+  line-height: var(--lh-tight);
+}
+
+.res small {
+  display: block;
+  margin-top: var(--s1);
+  font-stretch: var(--normal);
+  font-size: var(--t-s);
+  font-weight: var(--regular);
+  line-height: var(--lh-snug);
+  color: var(--muted);
+}
+
+.res.is-feast {
+  color: var(--feast);
+}
+
+/* The answer, under the rule that closes the sum. */
+.answer {
+  margin-top: var(--s7);
+  padding-top: var(--s5);
+  border-top: var(--line) solid var(--text);
+}
+
+/* A rule from the first day of Nineveh to the last movable date, marked at each one. */
+.span {
+  position: relative;
+  height: calc(var(--tick-now) + var(--s2) + var(--t-s) * var(--lh-snug));
+  margin-bottom: var(--s6);
+}
+
+.span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tick-now);
+  height: var(--hair);
+  background: var(--text);
+}
+
+.span i {
+  position: absolute;
+  left: calc(var(--n) / var(--len) * 100%);
+  top: calc(var(--tick-now) - var(--tick-ten));
+  width: var(--hair);
+  height: var(--tick-ten);
+  background: var(--text);
+}
+
+.span i.is-feast {
+  background: var(--feast);
+}
+
+.span i.is-fasika {
+  top: 0;
+  height: var(--tick-now);
+  width: var(--line);
+}
+
+.span b {
+  position: absolute;
+  left: calc(var(--n) / var(--len) * 100%);
+  top: calc(var(--tick-now) + var(--s2));
+  transform: translateX(-50%);
+  font-size: var(--t-s);
+  font-weight: var(--regular);
+  font-stretch: var(--narrow);
+  line-height: var(--lh-snug);
+  color: var(--muted);
+}
+
+.span b.first {
+  transform: none;
+}
+
+.span b.last {
+  transform: translateX(-100%);
+}
+
+.span b.is-fasika {
+  color: var(--feast);
+  font-weight: var(--semi);
+}
