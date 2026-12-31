@@ -40,7 +40,6 @@ export const entries: Record<string, Entry> = Object.fromEntries(
 const UNWRITTEN: Record<string, string> = {
   'tsome-nenewe': 'ጾመ ነነዌ',
   fasika: 'ፋሲካ',
-  'bisrate-gabriel': 'ብሥራተ ገብርኤል',
   tsinset: 'በዓለ ፅንሰት',
   'debre-tabor': 'ደብረ ታቦር',
 }
