@@ -12,9 +12,22 @@
     "People wear white traditional clothing, like the netela",
     "The fast is broken with a celebration meal, often doro wat"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "The Ethiopian Orthodox Church (Aymero W. and Joachim M., 1970): the feast and the fast before it",
+      "url": "https://www.ethiopianorthodox.org/english/calendar.html"
+    },
+    {
+      "title": "Mahibere Kidusan, questions on the feast of the Nativity: the midnight service and the 44 days",
+      "url": "https://eotcmk.org/a/?p=10549"
+    },
+    {
+      "title": "Ethiopian News Agency: the all-night service, white clothing and doro wat",
+      "url": "https://www.ena.et/web/eng/w/eng_8073270"
+    }
+  ],
   "review": {
     "reviewed": false,
-    "notes": "DRAFT. Confirm with mother or priest: the night service, the clothing, the foods, and whether to mention the traditional game of genna."
+    "notes": "DRAFT. The night service, the clothing and the food have published sources. Ask mother or a priest whether to mention the traditional game of genna."
   }
 }

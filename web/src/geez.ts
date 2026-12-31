@@ -2,13 +2,13 @@
 
 /**
  * The 13 months, in Ge'ez script and in the API's English spelling.
- * Tahsas is spelled ታህሣሥ, as printed on the parish calendar.
+ * Tahsas is spelled ታኅሣሥ, as in most of the church articles this site cites and in the widget.
  */
 const MONTHS = [
   { geez: 'መስከረም', name: 'Meskerem' },
   { geez: 'ጥቅምት', name: 'Tikimt' },
   { geez: 'ኅዳር', name: 'Hidar' },
-  { geez: 'ታህሣሥ', name: 'Tahsas' },
+  { geez: 'ታኅሣሥ', name: 'Tahsas' },
   { geez: 'ጥር', name: 'Tir' },
   { geez: 'የካቲት', name: 'Yekatit' },
   { geez: 'መጋቢት', name: 'Megabit' },
@@ -20,7 +20,7 @@ const MONTHS = [
   { geez: 'ጳጉሜን', name: 'Pagume' },
 ]
 
-/** The month's name in Ge'ez script, e.g. 4 gives ታህሣሥ. Months run 1 to 13. */
+/** The month's name in Ge'ez script, e.g. 4 gives ታኅሣሥ. Months run 1 to 13. */
 export function geezMonth(month: number): string {
   return MONTHS[month - 1]?.geez ?? ''
 }

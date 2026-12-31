@@ -35,7 +35,7 @@ Status: ✅ published · 📝 written, on the site · ⬜ planned
 | Day | Date | Ethiopian | Lesson | Verse | Status |
 |---|---|---|---|---|---|
 | 8 | Tue Dec 1 | Hidar 22 | Elijah's forty days | 1 Kings 19:8 | 📝 |
-| 9 | Wed Dec 2 | Hidar 23 | Tsome Hawariat: the apostles' question | Matthew 9:15 | 📝 |
+| 9 | Wed Dec 2 | Hidar 23 | Tsome Hawaryat: the apostles' question | Matthew 9:15 | 📝 |
 | 10 | Thu Dec 3 | Hidar 24 | Tsome Mariam: Mary's fast | Luke 1:38 | 📝 |
 | 11 | Fri Dec 4 | Hidar 25 | What the fast really asks (not just no meat) | Isaiah 58:6–7 | ⬜ |
 | 12 | Sat Dec 5 | Hidar 26 | Fast in secret; why weekends are kept differently | Matthew 6:16–18 | ⬜ |

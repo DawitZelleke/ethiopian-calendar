@@ -5,16 +5,25 @@
   "transliteration": "Hidar Tsion",
   "type": "saints-day",
   "movable": false,
-  "whatItIs": "The feast of St. Mary of Zion on Hidar 21, one of the largest celebrations of the year, centred on Aksum.",
-  "whyItMatters": "It is connected to the Ark of the Covenant, which Ethiopian tradition holds was brought to Aksum. Mary is honoured as the true Ark, who carried Christ.",
+  "whatItIs": "The feast of St. Mary of Zion on Hidar 21. It draws a massive pilgrimage to Aksum.",
+  "whyItMatters": "The church remembers several events on this day, including the coming of the Ark of the Covenant to Ethiopia and the building of the first church of St. Mary in Aksum. Mary is honoured as the true Ark, who carried Christ.",
   "whatPeopleDo": [
     "Pilgrims travel to Aksum for the celebration",
-    "Churches dedicated to St. Mary of Zion hold special services",
-    "It falls inside Tsome Nebiyat, so the fast continues"
+    "The feast is kept at every church dedicated to St. Mary",
+    "It falls inside Tsome Nebiyat"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "ኅዳር ጽዮን ማርያም (Mahibere Kidusan): the events of the day, and Mary as the Ark",
+      "url": "https://eotcmk.org/a/?p=32145"
+    },
+    {
+      "title": "The Feast of the Ark of the Covenant (Mahibere Kidusan)",
+      "url": "https://eotcmk.org/e/the-feast-of-the-ark-of-the-covenant-2/"
+    }
+  ],
   "review": {
     "reviewed": false,
-    "notes": "DRAFT. Confirm with a priest: the history of the Ark tradition and how the day is kept in the diaspora."
+    "notes": "DRAFT. Confirm with a priest: whether the fast is relaxed on Hidar 21, and how the day is kept in the diaspora."
   }
 }

@@ -3,20 +3,27 @@
   "nameEnglish": "Fast of the Prophets",
   "nameGeez": "ጾመ ነቢያት",
   "transliteration": "Tsome Nebiyat",
-  "alsoKnownAs": ["ጾመ አዳም · Tsome Adam", "ጾመ ስብከት · Tsome Sibket", "ጾመ ልደት · Tsome Lidet (the Christmas fast)"],
+  "alsoKnownAs": [
+    "ጾመ አዳም · Tsome Adam",
+    "ጾመ ስብከት · Tsome Sibket",
+    "ጾመ ልደት · Tsome Lidet (the Christmas fast)",
+    "ጾመ ሐዋርያት · Tsome Hawaryat (the Fast of the Apostles)",
+    "ጾመ ፊልጶስ · Tsome Filipos (the Fast of Philip)",
+    "ጾመ ማርያም · Tsome Mariam (Mary's fast)"
+  ],
   "type": "fast",
   "movable": false,
   "abstainFrom": "Meat, dairy, eggs and fats. Traditionally one meal a day, after about 3 p.m., with breakfast allowed on Saturdays and Sundays.",
   "verse": {
-    "text": "ነፍሴን በጾም አደከምኃት።",
-    "translation": "I humbled my soul with fasting.",
+    "text": "ነፍሴንም በጾም አደከምኋት።",
+    "translation": "I afflicted my soul with fasting.",
     "reference": "Psalm 34:13 (35:13 in many English Bibles)"
   },
   "whatItIs": "The fast before Genna, Ethiopian Christmas. It runs from Hidar 15 to the eve of Genna, and it is one of the church's seven fasts.",
   "whyItMatters": "The prophets kept this fast as they foresaw and longed for the birth of Christ and His work of salvation. It is a time of spiritual renewal, repentance and blessing.",
   "whatPeopleDo": [
-    "Keep 44 days: 40 for the prophets, 3 for Abraham the Syrian, and 1 for Gehad, the eve of Genna",
-    "Celebrate the Sundays before Genna as minor feasts of the Lord: Sibket, Birhan and Nolawi",
+    "Keep 44 days (43 in the year after a leap year): 40 for the prophets, or for Moses' fast as some teachers say, 3 for Abraham the Syrian, and 1 for Gehad, the eve of Genna",
+    "Celebrate the last three Sundays before Genna as minor feasts of the Lord: Sibket, Birhan and Nolawi",
     "Give themselves to fasting and prayer until Genna on January 7"
   ],
   "sources": [
@@ -24,10 +31,30 @@
     {
       "title": "The Ethiopian Orthodox Church (Aymero W. and Joachim M., 1970): fasting rules and minor feasts",
       "url": "https://www.ethiopianorthodox.org/english/calendar.html"
+    },
+    {
+      "title": "ጾመ ነቢያት: አስተምህሮ፣ ስብከት፣ ብርሃንና ኖላዊ (Astemhro): the days of the fast, its names and its Sundays",
+      "url": "https://astemhro.com/2019/11/23/fasting-of-prophets/"
+    },
+    {
+      "title": "Mahibere Kidusan, on the Nativity: the 40 days as the fast of Moses",
+      "url": "https://eotcmk.org/a/?p=10549"
+    },
+    {
+      "title": "ዘመነ ስብከት (Mahibere Kidusan): the weeks of Sibket, Birhan and Nolawi",
+      "url": "https://eotcmk.org/a/?p=24228"
+    },
+    {
+      "title": "Psalm 35:13, World English Bible (public domain)",
+      "url": "https://ebible.org/eng-web/PSA035.htm"
+    },
+    {
+      "title": "Mahibere Kidusan, on fasting: the Amharic wording of the verse",
+      "url": "https://eotcmk.org/a/?p=30771"
     }
   ],
   "review": {
     "reviewed": false,
-    "notes": "Content from Memhir Senay's teaching and the church's published calendar. English wording by Dawit: confirm the translation. Open questions: which part is shorter in 43-day years (after a leap year), and which Sundays are Sibket, Birhan and Nolawi."
+    "notes": "Content from Memhir Senay's teaching and the church's published calendar. English wording by Dawit. Open questions for a priest or teacher: which part is shorter in 43-day years (after a leap year), and whether the 40 days are for the prophets or for Moses, since church sources say both."
   }
 }

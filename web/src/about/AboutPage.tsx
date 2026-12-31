@@ -60,14 +60,19 @@ export function AboutPage() {
             <h2 id="worked-h">How the dates are worked out</h2>
             <div className="read">
               <p>
-                Christmas (Genna) and many feasts fall on fixed Ethiopian dates. Easter (Fasika) and the fasts and
-                feasts around it move every year. The church calculates them with <strong>Bahire Hasab</strong>, a
-                traditional method that follows the moon through a 19-year cycle, finds the start of the Fast of
-                Nineveh, and counts every movable feast from there.
+                Many feasts fall on fixed Ethiopian dates. Christmas (Genna) is Tahsas 29, or Tahsas 28 in the year
+                after a leap year. Easter (Fasika) and the fasts and feasts around it move every year. The church
+                calculates them with <strong>Bahire Hasab</strong>, a traditional method that uses a 19-year cycle of
+                the sun and moon, finds the start of the Fast of Nineveh, and counts every movable feast from there.
               </p>
               <p>
                 This site does that calculation from the rules themselves, for any year.{' '}
                 <a href="/bahire-hasab">See the working for this year, step by step</a>.
+              </p>
+              <p>
+                Church sources don't all count the fasts the same way. This site counts 55 days for Abiy Tsom, 15 for
+                Tsome Filseta and 44 for Tsome Nebiyat, or 43 in the year after a leap year, as the church teachers
+                cited below do. The church's 1970 book counts 56, 16 and 40.
               </p>
             </div>
           </div>
@@ -130,9 +135,21 @@ export function AboutPage() {
                 </a>
                 , as published by the Ethiopian Orthodox Tewahedo Church
               </li>
-              <li>Teachings shared in the parish community, credited on each page</li>
               <li>
-                Bible quotations from the <a href="https://ebible.org/web/">World English Bible</a> (public domain)
+                <a href="https://www.eotc-ma.com/the-order-of-fasts">The order of fasts</a>, Keraneyo Medhane Alem
+                church, Toronto: Abiy Tsom as 55 days
+              </li>
+              <li>
+                <a href="https://eotcmk.org/e/the-fast-of-saint-mary/">The Fast of Saint Mary</a>, Mahibere Kidusan:
+                Tsome Filseta as 15 days
+              </li>
+              <li>
+                <a href="https://astemhro.com/2019/11/23/fasting-of-prophets/">Astemhro’s teaching on Tsome Nebiyat</a>: 44 days, or
+                43 in the year after a leap year
+              </li>
+              <li>Church articles, and teachings shared in the parish community, credited on each page</li>
+              <li>
+                Bible quotations from the <a href="https://ebible.org/eng-web/">World English Bible</a> (public domain)
               </li>
             </ul>
           </div>

@@ -9,12 +9,13 @@ import {
   type BahireHasab,
   type Observance,
 } from '../api'
-import { geezName } from '../content'
+import { geezName, type Source } from '../content'
 import { DatedEntry } from '../DatedEntry'
 import { daysBetween, isFeast } from '../dates'
 import { PHOTOS } from '../river/photos'
 import { Band, Page } from '../river/River'
 import { pageTitle } from '../site'
+import { Sources } from '../Sources'
 import './bahire.css'
 
 /** The fasts and feasts that move with Fasika: the same list as MoveableFeasts.cs in the engine. */
@@ -30,6 +31,30 @@ const MOVABLE = [
   'paraclete',
   'tsome-hawaryat',
   'tsome-dihnet',
+]
+
+/** Where each step and its rule can be read. */
+const SOURCES: Source[] = [
+  {
+    title: 'Bahire Hasab, the Ethiopian Calendar (Keraneyo Medhane Alem church, Toronto): every step, in English',
+    url: 'https://www.eotc-ma.com/post/bahire-hasab-the-ethiopian-calendar',
+  },
+  {
+    title: 'የኢትዮጵያ ዘመን አቈጣጠር (Mahibere Kidusan): the year of the world, Abekte, Metqi and the year Metqi is 0',
+    url: 'https://eotcmk.org/a/የኢትዮጵያ-ዘመን-አቆጣጠር/',
+  },
+  {
+    title: 'የአጽዋማት ባሕረ ሐሳባዊ ቀመር (Mahibere Kidusan): the month of Nineveh, and the days from Nineveh to each fast and feast',
+    url: 'https://eotcmk.org/a/የ፳፻፲፩-ዓ-ም-የአጽዋማት-ባሕረ-ሐሳባዊ/',
+  },
+  {
+    title: 'ባሕረ ሀሳብ (Mahibere Kidusan): the meaning of the name',
+    url: 'https://eotcmk.org/a/ባሕረ-ሀሳብ/',
+  },
+  {
+    title: 'The Ethiopian Orthodox Church (Aymero W. and Joachim M., 1970): the Evangelists and the leap year',
+    url: 'https://www.ethiopianorthodox.org/english/calendar.html',
+  },
 ]
 
 interface Step {
@@ -80,8 +105,8 @@ export function BahireHasabPage({ year }: { year?: number }) {
         <div className="frame">
           <div className="read">
             <p className="first">
-              Fasika (Easter) and the fasts and feasts around it move every year. The church finds them with arithmetic
-              on the year number alone.
+              Fasika (Easter) and the fasts and feasts around it move every year. The church works them out by
+              calculation, starting from the year of the world.
             </p>
           </div>
           <div className="read">
@@ -111,12 +136,13 @@ export function BahireHasabPage({ year }: { year?: number }) {
             <h2 id="method-h">About the method</h2>
             <div className="read">
               <p>
-                Bahire Hasab follows the moon through a 19-year cycle. Wenber is the year's place in that cycle, and the
-                steps after it turn that place into a day of the month.
+                The church's teachers explain the name as the reckoning of time. The method uses a 19-year cycle, after
+                which the sun and the moon come back together. Wenber comes from that cycle, and Abekte and Metqi come
+                from Wenber.
               </p>
               <p>
-                Once every 19 years Metqi comes out as 0 and has to be read as 30. Without that rule Fasika lands about
-                a month late.
+                Once every 19 years Metqi comes out as 0. The church then takes the weekday of Meskerem 30, so this page
+                writes Metqi as 30 in those years.
               </p>
               <p>
                 Fasika worked out this way matches an independent Easter calculation for every year from 1900 to 2099.{' '}
@@ -124,9 +150,18 @@ export function BahireHasabPage({ year }: { year?: number }) {
                 <a href="https://github.com/DawitZelleke/ethiopian-calendar#how-i-know-its-correct">source code</a>
               </p>
               <p className="cite">
-                Draft: the explanations of each step are mine, and they haven't been reviewed yet.
+                Draft: the wording is mine, from the sources below, and it hasn't been reviewed yet.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="passage" aria-labelledby="sources-h">
+          <div className="frame">
+            <h2 className="minor" id="sources-h">
+              Sources
+            </h2>
+            <Sources sources={SOURCES} />
           </div>
         </section>
       </div>
@@ -283,16 +318,20 @@ function steps(b: BahireHasab): Step[] {
       result: b.ameteAlem.toLocaleString('en-US'),
     },
     {
-      geez: 'ዘመነ ወንጌላዊ',
+      geez: 'ወንጌላዊ',
       name: 'Evangelist',
-      what: 'Each year belongs to one of the four Evangelists in turn. Divide the year by 4: a remainder of 1 is Matthew, 2 is Mark, 3 is Luke and 0 is John. The year of Luke is the leap year.',
-      working: `${b.year} ÷ 4, the remainder`,
+      what: 'Each year belongs to one of the four Evangelists in turn. Divide Amete Alem by 4: a remainder of 1 is Matthew, 2 is Mark, 3 is Luke and 0 is John. The year of Luke is the leap year.',
+      working: (
+        <>
+          <b>{b.ameteAlem.toLocaleString('en-US')}</b> ÷ 4, the remainder
+        </>
+      ),
       result: b.evangelist,
     },
     {
       geez: 'ወንበር',
       name: 'Wenber',
-      what: "The year's place in the moon's 19-year cycle: the remainder after dividing Amete Alem, less 1, by 19.",
+      what: 'The number Abekte and Metqi are worked out from: the remainder after dividing Amete Alem, less 1, by 19. The 1 is the current year, which has begun but is not complete.',
       working: (
         <>
           (<b>{b.ameteAlem.toLocaleString('en-US')}</b> − 1) ÷ 19, the remainder
@@ -303,7 +342,7 @@ function steps(b: BahireHasab): Step[] {
     {
       geez: 'አበቅቴ',
       name: 'Abekte',
-      what: 'The age of the moon: Wenber times 11, then the remainder after dividing by 30.',
+      what: 'The days left over between the sun’s year and the moon’s, 11 more each year: Wenber times 11, then the remainder after dividing by 30.',
       working: (
         <>
           <b>{b.wenber}</b> × 11, then ÷ 30, the remainder
@@ -314,7 +353,7 @@ function steps(b: BahireHasab): Step[] {
     {
       geez: 'መጥቅዕ',
       name: 'Metqi',
-      what: 'Wenber times 19, then the remainder after dividing by 30. A remainder of 0 is read as 30. Abekte and Metqi always add up to 30.',
+      what: 'Wenber times 19, then the remainder after dividing by 30. When the remainder is 0, Beale Metqi is Meskerem 30, so it is written here as 30. Abekte and Metqi always add up to 30.',
       working: (
         <>
           <b>{b.wenber}</b> × 19, then ÷ 30, the remainder
@@ -325,7 +364,7 @@ function steps(b: BahireHasab): Step[] {
     {
       geez: 'በዓለ መጥቅዕ',
       name: 'Beale Metqi',
-      what: 'The day of Metqi. If Metqi is more than 14 it is that day of Meskerem. Otherwise it is that day of Tikimt.',
+      what: 'The feast of Metqi. If Metqi is more than 14 it is that day of Meskerem. Otherwise it is that day of Tikimt.',
       working: (
         <>
           Metqi is <b>{b.metqi}</b>, so day {b.metqi} of {b.bealeMetqi.monthName}
@@ -348,7 +387,7 @@ function steps(b: BahireHasab): Step[] {
     {
       geez: 'መባጃ ሐመር',
       name: 'Mebaja Hamer',
-      what: 'Metqi plus Tewsak. If the sum is more than 30, take away 30 and move on one month.',
+      what: 'Metqi plus Tewsak. If the sum is more than 30, take away 30.',
       working: (
         <>
           <b>{b.metqi}</b> + <b>{b.tewsak}</b>
@@ -359,7 +398,7 @@ function steps(b: BahireHasab): Step[] {
     {
       geez: 'ጾመ ነነዌ',
       name: 'Nineveh',
-      what: 'The Fast of Nineveh begins on that day of Tir when Beale Metqi was in Meskerem, or of Yekatit when it was in Tikimt.',
+      what: 'The Fast of Nineveh begins on that day of Tir when Beale Metqi was in Meskerem, or of Yekatit when it was in Tikimt or when the sum passed 30.',
       working: (
         <>
           Day <b>{b.mebajaHamer}</b> of {b.nineveh.monthName}

@@ -5,16 +5,33 @@
   "transliteration": "Timkat",
   "type": "feast",
   "movable": false,
-  "whatItIs": "The feast of Christ's baptism in the Jordan River, and one of the most visible celebrations of the year.",
-  "whyItMatters": "It remembers Christ being baptised by John the Baptist. Celebrating it each year is a way of remembering and renewing one's own baptism.",
+  "whatItIs": "The feast of Christ's baptism in the Jordan River, and one of the nine major feasts of the church.",
+  "whyItMatters": "It remembers Christ being baptised by John the Baptist. The church keeps it each year to bear witness to the humility Christ showed in being baptised, and to share the blessing of His baptism with the faithful. It is not a second baptism.",
   "whatPeopleDo": [
     "On the eve, called Ketera, the tabots are carried in procession to a body of water",
     "Priests bless the water and sprinkle the crowd",
-    "The tabots return to their churches the next day with singing and dancing"
+    "Most tabots return to their churches the next day with singing and dancing; those of St. Michael stay one more night and return on Tir 12"
   ],
-  "sources": [],
+  "sources": [
+    {
+      "title": "The Festival of Timket (Mahibere Kidusan): Ketera, the blessing of the water and the return of the tabots",
+      "url": "https://eotcmk.org/e/the-festival-of-timket/"
+    },
+    {
+      "title": "Mahibere Kidusan, on Timkat: why the feast is kept every year",
+      "url": "https://eotcmk.org/a/?p=14852"
+    },
+    {
+      "title": "Ethiopian Orthodox Tewahedo Church, the sacrament of baptism: baptism is not repeated",
+      "url": "https://www.ethiopianorthodox.org/english/dogma/sacrabaptism.html"
+    },
+    {
+      "title": "The Ethiopian Orthodox Church (Aymero W. and Joachim M., 1970): the nine major feasts",
+      "url": "https://www.ethiopianorthodox.org/english/calendar.html"
+    }
+  ],
   "review": {
     "reviewed": false,
-    "notes": "DRAFT. Confirm with mother or priest: the meaning of the tabot procession, and how Timkat is kept in the diaspora where there is no river nearby."
+    "notes": "DRAFT. Confirm with mother or priest: how Timkat is kept in the diaspora where there is no river nearby."
   }
 }
