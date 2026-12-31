@@ -52,6 +52,9 @@
     filseta: 'ፍልሰታ ለማርያም',
     'tir-mikael': 'ጥር ሚካኤል',
     'kidane-mehret': 'ኪዳነ ምሕረት',
+    'bisrate-gabriel': 'ብሥራተ ገብርኤል',
+    tsinset: 'በዓለ ፅንሰት',
+    'debre-tabor': 'ደብረ ታቦር',
   }
 
   // "Each year is dedicated to one of the four Evangelists": the year of Luke is the leap year.

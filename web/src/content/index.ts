@@ -36,8 +36,14 @@ export const entries: Record<string, Entry> = Object.fromEntries(
   Object.values(files).map((entry) => [entry.id, entry]),
 )
 
-/** Ge'ez names of fasts and feasts that have no written entry yet. Both are steps of Bahire Hasab. */
-const UNWRITTEN: Record<string, string> = { 'tsome-nenewe': 'ጾመ ነነዌ', fasika: 'ፋሲካ' }
+/** Ge'ez names of fasts and feasts that have no written entry yet. */
+const UNWRITTEN: Record<string, string> = {
+  'tsome-nenewe': 'ጾመ ነነዌ',
+  fasika: 'ፋሲካ',
+  'bisrate-gabriel': 'ብሥራተ ገብርኤል',
+  tsinset: 'በዓለ ፅንሰት',
+  'debre-tabor': 'ደብረ ታቦር',
+}
 
 /** The name of a fast or feast in Ge'ez, where the site has one. */
 export function geezName(id: string): string | undefined {

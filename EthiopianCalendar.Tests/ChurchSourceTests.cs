@@ -70,6 +70,38 @@ public class ChurchSourceTests
         Assert.Equal(new DateOnly(2028, 2, 24), Of(2020, "kidane-mehret"));   // matches the source's "Feb. 24"
     }
 
+    // Two of the nine major feasts the source lists. Their days come from Mahibere Kidusan:
+    // Megabit 29 (eotcmk.org/a/?p=25257) and Nehase 13 (eotcmk.org/a/?p=32055).
+    [Theory]
+    [InlineData("tsinset", 2018, 7, 29, "2026-04-07")]
+    [InlineData("tsinset", 2019, 7, 29, "2027-04-07")]
+    [InlineData("tsinset", 2020, 7, 29, "2028-04-07")]       // the year after the 2019 leap year
+    [InlineData("debre-tabor", 2018, 12, 13, "2026-08-19")]
+    [InlineData("debre-tabor", 2019, 12, 13, "2027-08-19")]
+    [InlineData("debre-tabor", 2020, 12, 13, "2028-08-19")]
+    public void TsinsetAndDebreTabor_FallOnTheChurchsDay(string id, int year, int month, int day, string gregorian)
+    {
+        var feast = FastingCalendar.FixedFeasts(year).Single(f => f.Id == id);
+
+        Assert.Equal(new EthiopianDate(year, month, day), feast.Date);
+        Assert.Equal(DateOnly.Parse(gregorian), feast.Date.ToGregorian());
+        Assert.Equal(ObservanceKind.Feast, feast.Kind);
+    }
+
+    // Tahsas 22, from Mahibere Kidusan (eotcmk.org/a/?p=24339 and eotcmk.org/e/the-fourth-month).
+    [Theory]
+    [InlineData(2018, "2025-12-31")]
+    [InlineData(2019, "2026-12-31")]
+    [InlineData(2020, "2028-01-01")]       // the year after the 2019 leap year
+    public void BisrateGabriel_IsTahsas22(int year, string gregorian)
+    {
+        var day = FastingCalendar.FixedFeasts(year).Single(f => f.Id == "bisrate-gabriel");
+
+        Assert.Equal(new EthiopianDate(year, 4, 22), day.Date);
+        Assert.Equal(DateOnly.Parse(gregorian), day.Date.ToGregorian());
+        Assert.Equal(ObservanceKind.SaintsDay, day.Kind);
+    }
+
     [Theory]
     [InlineData(2017, Evangelist.Matthew)]
     [InlineData(2018, Evangelist.Mark)]

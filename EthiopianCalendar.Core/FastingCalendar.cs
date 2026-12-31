@@ -33,7 +33,7 @@ public static class FastingCalendar
     public const string WeeklyFastId = "tsome-dihnet";
     public const string WeeklyFastName = "Wednesday and Friday fast (Tsome Dihnet)";
 
-    private const int Tahsas = 4, Tir = 5, Yekatit = 6, Hamle = 11, Nehase = 12, Hidar = 3, Meskerem = 1;
+    private const int Tahsas = 4, Tir = 5, Yekatit = 6, Megabit = 7, Hamle = 11, Nehase = 12, Hidar = 3, Meskerem = 1;
 
     /// <summary>
     /// Genna is Tahsas 29, or Tahsas 28 in the year after a leap year,
@@ -49,12 +49,17 @@ public static class FastingCalendar
         new("enkutatash", "Enkutatash (New Year)", ObservanceKind.Feast, new EthiopianDate(year, Meskerem, 1)),
         new("meskel", "Meskel (Finding of the True Cross)", ObservanceKind.Feast, new EthiopianDate(year, Meskerem, 17)),
         new("hidar-tsion", "Hidar Tsion (St. Mary of Zion)", ObservanceKind.SaintsDay, new EthiopianDate(year, Hidar, 21)),
+        // A feast of both St. Gabriel and St. Mary (eotcmk.org/e/the-fourth-month).
+        new("bisrate-gabriel", "Bisrate Gabriel (Annunciation)", ObservanceKind.SaintsDay, new EthiopianDate(year, Tahsas, 22)),
         new("genna", "Genna (Christmas)", ObservanceKind.Feast, Genna(year)),
         new("timkat", "Timkat (Epiphany)", ObservanceKind.Feast, Timkat(year)),
         // Listed with Timkat among the church's national and religious feasts (see MonthlyCommemorations.Source).
         new("tir-mikael", "St. Michael the Archangel (Tir Mikael)", ObservanceKind.SaintsDay, new EthiopianDate(year, Tir, 12)),
         new("kidane-mehret", "Kidane Mehret (Covenant of Mercy)", ObservanceKind.SaintsDay, new EthiopianDate(year, Yekatit, 16)),
+        // This and Debre Tabor are two of the church's nine major feasts of the Lord (see MonthlyCommemorations.Source).
+        new("tsinset", "Tsinset (Conception of Christ)", ObservanceKind.Feast, new EthiopianDate(year, Megabit, 29)),
         new("peter-and-paul", "Feast of Peter and Paul", ObservanceKind.Feast, new EthiopianDate(year, Hamle, 5)),
+        new("debre-tabor", "Debre Tabor (Transfiguration)", ObservanceKind.Feast, new EthiopianDate(year, Nehase, 13)),
         new("filseta", "Filseta (Assumption of Mary)", ObservanceKind.Feast, new EthiopianDate(year, Nehase, 16)),
     ];
 
