@@ -1,10 +1,10 @@
-# Render Blueprint: deploys the Dockerfile as one free web service.
+# Render Blueprint: deploys the Dockerfile as one web service on the smallest paid plan, which never sleeps.
 # Render passes the port in $PORT, which the Dockerfile's start command reads.
 services:
   - type: web
     name: ethiopian-calendar
     runtime: docker
-    plan: free
+    plan: 0.5c-512mb
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
