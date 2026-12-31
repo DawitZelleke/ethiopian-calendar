@@ -11,7 +11,7 @@ const WIDGET_SNIPPET = `<div class="ethiopian-calendar" data-view="month"></div>
 const CHECKS = [
   'Every day from 1900 to 2100 converts to the Ethiopian calendar and back without a mistake.',
   'Easter matches an independent Easter calculation for every year from 1900 to 2099.',
-  'Every movable feast from 1892 to 2092 falls within the earliest and latest dates the church publishes for it, on the right day of the week.',
+  'Every movable feast in the Ethiopian years 1892 to 2092 falls within the earliest and latest dates the church publishes for it, on the right day of the week.',
   'The results were compared with two other open-source Ethiopian calendar programs, and every difference was traced to its cause.',
   'The fasting rules were confirmed with people who keep them.',
 ]
